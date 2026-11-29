@@ -1,1 +1,1272 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bestiegram</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #171421;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 390px;
+}
+
+.logo {
+  text-align: center;
+  font-size: 42px;
+  font-weight: bold;
+  background: linear-gradient(90deg,#ff8bc8,#b58aff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aaa1b8;
+  margin-bottom: 35px;
+  font-size: 13px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  margin: 9px 0;
+  border: 1px solid #393348;
+  border-radius: 13px;
+  background: #242031;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #c18aff;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(90deg,#e77cba,#9875ee);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.switch {
+  text-align: center;
+  color: #c99aff;
+  margin-top: 23px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.note {
+  text-align: center;
+  color: #777184;
+  font-size: 11px;
+  margin-top: 40px;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="logo">Bestiegram ♡</div>
+  <div class="subtitle">Your little world, your best people.</div>
+
+  <!-- LOGIN -->
+  <div id="login">
+    <h2>Welcome back</h2>
+
+    <input id="loginEmail" type="email" placeholder="Email address">
+    <input id="loginPassword" type="password" placeholder="Password">
+
+    <button id="loginBtn">Log In</button>
+
+    <div class="switch" onclick="showSignup()">
+      Don't have an account? Sign Up
+    </div>
+  </div>
+
+  <!-- SIGN UP -->
+  <div id="signup" class="hidden">
+    <h2>Create Account</h2>
+
+    <input id="signupUsername" type="text" placeholder="Username">
+    <input id="signupEmail" type="email" placeholder="Email address">
+    <input id="signupPassword" type="password" placeholder="Password">
+    <input id="confirmPassword" type="password" placeholder="Confirm password">
+    <input id="inviteCode" type="text" placeholder="Invite Code">
+
+    <button id="signupBtn">Sign Up</button>
+
+    <div class="switch" onclick="showLogin()">
+      Already have an account? Log In
+    </div>
+  </div>
+
+<!-- HOME PAGE -->
+<div id="home" class="hidden" style="text-align:left;">
+
+  <h2>Welcome to Bestiegram ♡</h2>
+  <p>Hello, <span id="welcomeName">Bestie</span>!</p>
+  <input type="file" id="profilePhoto" accept="image/*">
+<img id="profilePreview" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:none;">
+<button id="myProfileBtn">👤 My Profile</button>
+<button type="button" id="openChatBtn">💬 Bestiegram Chat</button>
+
+<div id="profilePage" style="display:none; background:#fff; color:#333; padding:20px; border-radius:18px; margin:15px 0;">
+
+  <h2>My Profile ♡</h2>
+
+  <img id="profilePagePhoto"
+  style="width:100px;height:100px;border-radius:50%;object-fit:cover;">
+
+  <h3 id="profilePageName">Bestie</h3>
+<input id="editUsername" type="text" placeholder="Change username">
+
+  <textarea id="editBio" placeholder="Write your bio..." rows="3">Your little world ♡</textarea>
+
+<button id="saveProfileBtn">Save Profile ♡</button>
+
+  <h3>My Posts ✨</h3>
+  <!-- BESTIEGRAM STORIES -->
+<div id="storiesSection" style="background:white; padding:15px; border-radius:18px; margin:15px 0;">
+
+  <h3 style="color:#8b5cf6;">Stories ♡</h3>
+
+  <div id="storiesList" style="display:flex; gap:15px; overflow-x:auto; padding:10px 0;">
+  </div>
+
+  <input type="file" id="storyPhoto" accept="image/*" style="display:none;">
+
+  <button id="addStoryBtn">＋ Add Story</button>
+  <button id="textStoryBtn">Aa Text Story</button>
+
+<div id="textStoryBox" style="display:none; background:linear-gradient(135deg,#8b5cf6,#ec4899); padding:20px; border-radius:18px; margin-top:12px;">
+
+  <textarea id="textStoryInput"
+    placeholder="What's on your mind? ♡"
+    style="width:100%;height:120px;border:none;border-radius:12px;padding:12px;box-sizing:border-box;"></textarea>
+
+  <button id="postTextStoryBtn">Share Story ♡</button>
+  <button id="cancelTextStoryBtn">Cancel</button>
+
+</div>
+
+</div>
+  <div id="myPostsList"></div>
+
+  <button id="backHomeBtn">← Back Home</button>
+
+</div>
+
+  <hr>
+
+  <h3>🏠 Home Feed</h3>
+
+  <div style="background:#f5f0fa; color:#333; padding:15px; border-radius:15px; margin:15px 0;">
+    <h3>What's happening? ♡</h3>
+    <p>Share your little moments with your best people.</p>
+    <textarea id="postText" placeholder="Write something..." rows="3"></textarea>
+  <button id="postBtn">Post ♡</button>
+  </div>
+
+  <h3>✨ Your Friends' Posts</h3>
+  <div id="postsList"></div>
+
+  <hr>
+
+  <button id="logoutBtn">Log Out</button>
+
+</div>
+
+  <div class="note">
+    Made with love ♡ Bestiegram
+  </div>
+
+</div>
+<script>
+function showSignup() {
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("signup").classList.remove("hidden");
+}
+
+function showLogin() {
+  document.getElementById("signup").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+}
+
+function demo() {
+  alert("Firebase authentication will be connected in the next step!");
+}
+</script>
+
+ 
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  
+  import {
+  getFirestore,
+  collection,
+  addDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp,
+  setDoc,
+  updateDoc,
+  doc,
+  getDoc,
+  getDocs,
+  where,
+  deleteDoc,
+  arrayUnion
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+  import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyBQjizlqBYlZYI61H_MPtEAO_TCyo9Oifk",
+    authDomain: "bestiegram-15c33.firebaseapp.com",
+    projectId: "bestiegram-15c33",
+    storageBucket: "bestiegram-15c33.firebasestorage.app",
+    messagingSenderId: "876001201036",
+    appId: "1:876001201036:web:b961114cf0cea48d7964a9",
+    measurementId: "G-DT3B9D4JZ9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const storage = getStorage(app);
+  // CREATE GROUP CHAT
+document.getElementById("createGroupBtn").addEventListener("click", async () => {
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Please login first!");
+    return;
+  }
+
+  const groupName = prompt("Enter Group Name ♡");
+
+  if (!groupName || !groupName.trim()) return;
+
+  try {
+    await addDoc(collection(db, "groups"), {
+      name: groupName.trim(),
+      createdBy: user.uid,
+      members: [user.uid],
+      createdAt: serverTimestamp()
+    });
+
+    alert("Group created successfully! ♡");
+  } catch (error) {
+    alert(error.message);
+  }
+});
+  
+  const postsRef = collection(db, "posts");
+  // CHAT SECTION BUTTONS
+document.getElementById("privateChatBtn").addEventListener("click", () => {
+  document.getElementById("privateChatSection").style.display = "block";
+  document.getElementById("groupChatSection").style.display = "none";
+});
+
+document.getElementById("groupChatBtn").addEventListener("click", () => {
+  document.getElementById("groupChatSection").style.display = "block";
+  document.getElementById("privateChatSection").style.display = "none";
+});
+  
+document.getElementById("addStoryBtn").addEventListener("click", () => {
+  document.getElementById("storyPhoto").click();
+});
+
+document.getElementById("storyPhoto").addEventListener("change", (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = (e) => {
+    const img = new Image();
+
+    img.onload = async () => {
+      const canvas = document.createElement("canvas");
+      const maxSize = 600;
+
+      const scale = Math.min(
+        maxSize / img.width,
+        maxSize / img.height,
+        1
+      );
+
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+
+      canvas.getContext("2d").drawImage(
+        img, 0, 0, canvas.width, canvas.height
+      );
+
+      const photoData = canvas.toDataURL("image/jpeg", 0.55);
+      const user = auth.currentUser;
+
+      if (!user) return;
+
+      try {
+        await addDoc(collection(db, "stories"), {
+          uid: user.uid,
+          username: user.displayName || user.email,
+          photo: photoData,
+          createdAt: serverTimestamp(),
+          expiresAt: Date.now() + 24 * 60 * 60 * 1000
+        });
+
+        alert("Story uploaded successfully! ♡");
+        event.target.value = "";
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+
+document.getElementById("textStoryBtn").addEventListener("click", () => {
+  document.getElementById("textStoryBox").style.display = "block";
+});
+
+document.getElementById("cancelTextStoryBtn").addEventListener("click", () => {
+  document.getElementById("textStoryBox").style.display = "none";
+});
+
+document.getElementById("postTextStoryBtn").addEventListener("click", async () => {
+  const user = auth.currentUser;
+  const message = document.getElementById("textStoryInput").value.trim();
+
+  if (!user) return alert("Please login first!");
+  if (!message) return alert("Write something first! ♡");
+
+  try {
+    await addDoc(collection(db, "stories"), {
+      uid: user.uid,
+      username: user.displayName || user.email,
+      type: "text",
+      text: message,
+      createdAt: serverTimestamp(),
+      expiresAt: Date.now() + 24 * 60 * 60 * 1000
+    });
+
+    document.getElementById("textStoryInput").value = "";
+    document.getElementById("textStoryBox").style.display = "none";
+
+    alert("Text Story uploaded! ♡");
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+const storiesQuery = query(
+  collection(db, "stories"),
+  orderBy("createdAt", "desc")
+);
+
+onSnapshot(storiesQuery, (snapshot) => {
+  const storiesList = document.getElementById("storiesList");
+  storiesList.innerHTML = "";
+
+  snapshot.forEach(async (storyDoc) => {
+    const story = storyDoc.data();
+
+    if (story.expiresAt < Date.now()) {
+  try {
+    const views = await getDocs(
+      collection(db, "stories", storyDoc.id, "views")
+    );
+
+    for (const view of views.docs) {
+      await deleteDoc(
+        doc(db, "stories", storyDoc.id, "views", view.id)
+      );
+    }
+
+    await deleteDoc(doc(db, "stories", storyDoc.id));
+  } catch (error) {
+    console.log(error.message);
+  }
+
+  return;
+}
+
+    const item = document.createElement("div");
+    item.style.cssText = "min-width:65px;text-align:center;";
+
+    
+let preview;
+
+if (story.type === "text") {
+  preview = document.createElement("div");
+  preview.textContent = "Aa";
+  preview.style.cssText =
+    "width:65px;height:65px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;color:white;font-size:24px;font-weight:bold;border:3px solid #a855f7;box-sizing:border-box;";
+} else {
+  preview = document.createElement("img");
+  preview.src = story.photo;
+  preview.style.cssText =
+    "width:65px;height:65px;border-radius:50%;object-fit:cover;padding:3px;border:3px solid #a855f7;";
+}
+
+    const name = document.createElement("p");
+    name.textContent = story.username || "Bestie";
+    name.style.cssText = "font-size:12px;color:#333;margin-top:5px;";
+
+    item.append(preview, name);
+
+    item.addEventListener("click", async () => {
+  const viewerUser = auth.currentUser;
+
+  if (viewerUser) {
+    try {
+      await setDoc(
+        doc(db, "stories", storyDoc.id, "views", viewerUser.uid),
+        {
+          uid: viewerUser.uid,
+          username: viewerUser.displayName || viewerUser.email,
+          viewedAt: serverTimestamp()
+        }
+      );
+    } catch (error) {
+      console.log(error.message);
+    }
+  }
+      const viewer = document.createElement("div");
+      viewer.style.cssText =
+        "position:fixed;inset:0;background:#111;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;";
+
+      const close = document.createElement("button");
+      close.textContent = "✕ Close";
+      close.style.cssText = "position:absolute;top:25px;right:20px;padding:10px;";
+      const deleteBtn = document.createElement("button");
+deleteBtn.textContent = "🗑 Delete Story";
+deleteBtn.style.cssText =
+  "position:absolute;top:25px;left:20px;padding:10px 15px;border:none;border-radius:20px;background:#ef4444;color:white;";
+
+deleteBtn.onclick = async () => {
+  if (story.uid !== auth.currentUser?.uid) {
+    alert("You can only delete your own story!");
+    return;
+  }
+
+  if (!confirm("Delete this Story?")) return;
+
+  try {
+    await deleteDoc(doc(db, "stories", storyDoc.id));
+    viewer.remove();
+    alert("Story deleted! ♡");
+  } catch (error) {
+    alert(error.message);
+  }
+};
+      close.onclick = () => viewer.remove();
+
+      let storyContent;
+
+if (story.type === "text") {
+  storyContent = document.createElement("div");
+  storyContent.textContent = story.text;
+  storyContent.style.cssText =
+    "width:90%;min-height:350px;background:linear-gradient(135deg,#8b5cf6,#ec4899);border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;color:white;font-size:26px;font-weight:bold;padding:20px;box-sizing:border-box;overflow-wrap:anywhere;";
+} else {
+  storyContent = document.createElement("img");
+  storyContent.src = story.photo;
+  storyContent.style.cssText =
+    "max-width:100%;max-height:80vh;object-fit:contain;border-radius:12px;";
+}
+      const storyName = document.createElement("h3");
+      storyName.textContent = story.username || "Bestie";
+      storyName.style.color = "white";
+
+      
+viewer.append(close, deleteBtn, storyName, storyContent);
+
+const reactBtn = document.createElement("button");
+reactBtn.textContent = "🤍 Like Story";
+reactBtn.style.cssText =
+  "margin-top:15px;padding:12px 25px;border:none;border-radius:25px;background:#8b5cf6;color:white;font-size:16px;";
+
+reactBtn.onclick = async () => {
+  if (!viewerUser) {
+    alert("Please login first!");
+    return;
+  }
+
+  try {
+    await setDoc(
+      doc(db, "stories", storyDoc.id, "reactions", viewerUser.uid),
+      {
+        uid: viewerUser.uid,
+        username: viewerUser.displayName || viewerUser.email,
+        reaction: "❤️",
+        createdAt: serverTimestamp()
+      }
+    );
+
+    reactBtn.textContent = "❤️ Liked!";
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+viewer.appendChild(reactBtn);
+
+const replyInput = document.createElement("input");
+replyInput.placeholder = "Reply to story... 💬";
+replyInput.style.cssText =
+  "width:85%;padding:12px;border-radius:20px;border:none;margin-top:15px;";
+
+const sendReply = document.createElement("button");
+sendReply.textContent = "Send ♡";
+sendReply.style.cssText =
+  "padding:10px 20px;border:none;border-radius:20px;background:#a855f7;color:white;margin-top:8px;";
+
+sendReply.onclick = async () => {
+  const message = replyInput.value.trim();
+
+  if (!viewerUser || !message) return;
+
+  try {
+    await addDoc(
+      collection(db, "stories", storyDoc.id, "replies"),
+      {
+        uid: viewerUser.uid,
+        username: viewerUser.displayName || viewerUser.email,
+        message: message,
+        createdAt: serverTimestamp()
+      }
+    );
+
+    replyInput.value = "";
+    alert("Reply sent! ♡");
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+viewer.append(replyInput, sendReply);
+
+
+
+if (viewerUser && story.uid === viewerUser.uid) {
+  const seenBtn = document.createElement("button");
+  seenBtn.textContent = "👁 Seen by";
+
+  seenBtn.onclick = async () => {
+    try {
+      const viewsSnapshot = await getDocs(
+        collection(db, "stories", storyDoc.id, "views")
+      );
+
+      const names = viewsSnapshot.docs.map(
+        viewDoc => viewDoc.data().username || "Bestie"
+      );
+
+      alert(
+        names.length
+          ? "Seen by:\n" + names.join("\n")
+          : "No views yet ♡"
+      );
+    } catch (error) {
+      alert(error.message);
+    }
+  };
+
+  viewer.appendChild(seenBtn);
+}
+
+      document.body.appendChild(viewer);
+    });
+
+    storiesList.appendChild(item);
+  });
+});
+
+
+
+document.getElementById("postBtn").addEventListener("click", async () => {
+  const text = document.getElementById("postText").value.trim();
+  const user = auth.currentUser;
+
+  if (!text || !user) return;
+
+  try {
+    await addDoc(postsRef, {
+      text: text,
+      username: user.displayName || user.email,
+      uid: user.uid,
+      photo: document.getElementById("profilePreview").src,
+      createdAt: serverTimestamp()
+    });
+
+    document.getElementById("postText").value = "";
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+const postsQuery = query(postsRef, orderBy("createdAt", "desc"));
+
+onSnapshot(postsQuery, (snapshot) => {
+  const postsList = document.getElementById("postsList");
+  postsList.innerHTML = "";
+
+  snapshot.forEach((doc) => {
+    const post = doc.data();
+
+    const item = document.createElement("div");
+    item.style.cssText = "background:#fff; color:#262626; padding:18px; border-radius:18px; margin:15px 0; border:1px solid #eee; box-shadow:0 3px 12px rgba(0,0,0,0.06);";
+    const photo = document.createElement("img");
+photo.src = post.photo || "";
+photo.style.cssText = "width:45px;height:45px;border-radius:50%;object-fit:cover;margin-right:10px;";
+
+const header = document.createElement("div");
+header.style.cssText = "display:flex;align-items:center;margin-bottom:10px;";
+header.append(photo);
+    const name = document.createElement("strong");
+    name.textContent = post.username || "Bestie";
+    name.style.cssText = "color:#8b5cf6; font-size:16px; font-weight:bold; display:block; margin-bottom:8px;";
+    header.append(name);
+
+    const message = document.createElement("p");
+    message.textContent = post.text || "No text found";
+message.style.color = "#333";
+message.style.fontSize = "16px";
+message.style.lineHeight = "1.6";
+message.style.marginTop = "5px";
+message.style.whiteSpace = "pre-wrap";
+
+    item.append(header, message);
+    postsList.appendChild(item);
+  });
+});
+  onAuthStateChanged(auth, (user) => {
+  if (user) {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("signup").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+
+    document.getElementById("welcomeName").textContent =
+      user.displayName || user.email;
+  } else {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+});
+
+  // Temporary invite code for testing
+  const INVITE_CODE = "BESTIE2026";
+
+  // Sign Up
+  document.getElementById("signupBtn").addEventListener("click", async () => {
+    const username = document.getElementById("signupUsername").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+    const invite = document.getElementById("inviteCode").value.trim();
+
+    if (!username || !email || !password || !confirm || !invite) {
+      alert("Please fill in all fields!");
+      return;
+    }
+
+    if (invite !== INVITE_CODE) {
+      alert("Invalid Invite Code!");
+      return;
+    }
+
+    if (password !== confirm) {
+      alert("Passwords do not match!");
+      return;
+    }
+
+    try {
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(result.user, { displayName: username });
+      alert("Welcome to Bestiegram!");
+    } catch (error) {
+      alert(error.message);
+    }
+  });
+
+  // Log In
+  document.getElementById("loginBtn").addEventListener("click", async () => {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    if (!email || !password) {
+      alert("Please enter your email and password!");
+      return;
+    }
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      alert("Welcome back to Bestiegram!");
+    } catch (error) {
+      alert(error.message);
+    }
+  });
+
+  console.log("Bestiegram Firebase Connected!");
+document.getElementById("profilePhoto").addEventListener("change", (event) => {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = async (e) => {
+    const img = new Image();
+
+    img.onload = async () => {
+      const canvas = document.createElement("canvas");
+      const maxSize = 200;
+
+      const scale = Math.min(
+        maxSize / img.width,
+        maxSize / img.height,
+        1
+      );
+
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const photoData = canvas.toDataURL("image/jpeg", 0.6);
+
+      const user = auth.currentUser;
+      if (!user) return;
+
+      try {
+        await setDoc(doc(db, "users", user.uid), {
+          photoURL: photoData
+        }, { merge: true });
+
+        const preview = document.getElementById("profilePreview");
+        preview.src = photoData;
+        preview.style.display = "block";
+
+        alert("Profile photo saved! ♡");
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+onAuthStateChanged(auth, async (user) => {
+  if (!user) return;
+
+  try {
+    const snap = await getDoc(doc(db, "users", user.uid));
+    document.getElementById("myProfileBtn").addEventListener("click", () => {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  document.getElementById("profilePage").style.display = "block";
+
+  document.getElementById("profilePagePhoto").src =
+    document.getElementById("profilePreview").src;
+
+  document.getElementById("profilePageName").textContent =
+    user.displayName || user.email;
+
+  const myPostsList = document.getElementById("myPostsList");
+  myPostsList.innerHTML = "";
+
+  onSnapshot(postsQuery, (snapshot) => {
+    myPostsList.innerHTML = "";
+
+    snapshot.forEach((postDoc) => {
+      const post = postDoc.data();
+
+      if (post.uid === user.uid) {
+        const item = document.createElement("p");
+        item.textContent = post.text;
+        item.style.cssText =
+          "background:#f5f0fa;padding:15px;border-radius:12px;margin:10px 0;";
+        myPostsList.appendChild(item);
+      }
+    });
+  });
+});
+// OPEN CHAT PAGE
+document.getElementById("openChatBtn").addEventListener("click", () => {
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Please login first!");
+    return;
+  }
+
+  document.getElementById("profilePage").style.display = "none";
+  document.getElementById("chatPage").style.display = "block";
+});
+
+document.getElementById("backHomeBtn").addEventListener("click", () => {
+  document.getElementById("profilePage").style.display = "none";
+});
+
+    if (snap.exists() && snap.data().photoURL) {
+      const preview = document.getElementById("profilePreview");
+      preview.src = snap.data().photoURL;
+      preview.style.display = "block";
+    }
+  } catch (error) {
+    console.log(error.message);
+  }
+});
+
+document.getElementById("saveProfileBtn").addEventListener("click", async () => {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  const bio = document.getElementById("editBio").value.trim();
+  const username = document.getElementById("editUsername").value.trim();
+
+  try {
+    const updates = { bio: bio };
+
+    if (username) {
+  await updateProfile(user, {
+    displayName: username
+  });
+
+  updates.username = username;
+
+  document.getElementById("profilePageName").textContent = username;
+  document.getElementById("welcomeName").textContent = username;
+
+  const oldPosts = await getDocs(
+    query(
+      collection(db, "posts"),
+      where("uid", "==", user.uid)
+    )
+  );
+
+  for (const postDoc of oldPosts.docs) {
+    await updateDoc(doc(db, "posts", postDoc.id), {
+      username: username
+    });
+  }
+}
+
+    await setDoc(doc(db, "users", user.uid), updates, { merge: true });
+
+    alert("Profile saved successfully! ♡");
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+document.getElementById("myProfileBtn").addEventListener("click", async () => {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  const snap = await getDoc(doc(db, "users", user.uid));
+
+  if (snap.exists()) {
+    document.getElementById("editBio").value =
+      snap.data().bio || "Your little world ♡";
+
+    document.getElementById("editUsername").value =
+      snap.data().username || user.displayName || "";
+  }
+});
+
+
+let currentGroupId = null;
+let currentPrivateUserId = null;
+
+// PRIVATE CHAT FRIEND LIST
+onSnapshot(collection(db, "users"), (snapshot) => {
+  const list = document.getElementById("privateChatList");
+  list.innerHTML = "";
+
+  const currentUser = auth.currentUser;
+
+  if (!currentUser) return;
+
+  snapshot.forEach((userDoc) => {
+    if (userDoc.id === currentUser.uid) return;
+
+    const friend = userDoc.data();
+
+    const button = document.createElement("button");
+    button.textContent = "👤 " + (friend.username || "Bestie");
+
+    button.style.cssText =
+      "display:block;width:100%;padding:15px;margin:8px 0;border:0;border-radius:15px;background:white;color:#8b5cf6;text-align:left;font-size:16px;";
+
+    button.addEventListener("click", () => {
+      currentPrivateUserId = userDoc.id;
+
+      document.getElementById("privateRoom").style.display = "block";
+      document.getElementById("privateRoomName").textContent =
+        (friend.username || "Bestie") + " ♡";
+    });
+
+    list.appendChild(button);
+  });
+});
+// SHOW GROUP LIST
+const groupsQuery = query(
+  collection(db, "groups"),
+  orderBy("createdAt", "desc")
+);
+
+onSnapshot(groupsQuery, (snapshot) => {
+  const groupList = document.getElementById("groupChatList");
+  groupList.innerHTML = "";
+
+  snapshot.forEach((groupDoc) => {
+    const group = groupDoc.data();
+    const user = auth.currentUser;
+
+    if (!user || !group.members.includes(user.uid)) return;
+
+    const groupItem = document.createElement("button");
+    groupItem.textContent = "👥 " + group.name;
+    groupItem.style.cssText =
+      "display:block;width:100%;padding:15px;margin:10px 0;border:none;border-radius:15px;background:white;color:#8b5cf6;text-align:left;font-size:16px;";
+
+    groupItem.addEventListener("click", () => {
+      currentGroupId = groupDoc.id;
+
+      document.getElementById("groupRoom").style.display = "block";
+      document.getElementById("groupRoomName").textContent =
+        group.name + " ♡";
+
+      const messagesBox = document.getElementById("groupMessages");
+      messagesBox.innerHTML = "";
+
+      const messagesQuery = query(
+        collection(db, "groups", currentGroupId, "messages"),
+        orderBy("createdAt", "asc")
+      );
+
+      onSnapshot(messagesQuery, (messageSnapshot) => {
+        messagesBox.innerHTML = "";
+
+        
+messageSnapshot.forEach((messageDoc) => {
+  const msg = messageDoc.data();
+  const user = auth.currentUser;
+  const isMe = msg.uid === user?.uid;
+
+  // Mark message as seen
+  const alreadySeen = (msg.seenBy || []).some(
+    person => person.uid === user?.uid
+  );
+
+  if (user && !isMe && !alreadySeen) {
+    updateDoc(
+      doc(db, "groups", currentGroupId, "messages", messageDoc.id),
+      {
+        seenBy: arrayUnion({
+          uid: user.uid,
+          username: user.displayName || user.email
+        })
+      }
+    ).catch(error => console.log(error.message));
+  }
+
+  const messageItem = document.createElement("div");
+
+  messageItem.style.cssText = `
+    display:table;
+    width:fit-content;
+    max-width:80%;
+    padding:10px 14px;
+    border-radius:18px;
+    margin:8px 0;
+    margin-left:${isMe ? "auto" : "0"};
+    margin-right:${isMe ? "0" : "auto"};
+    background:${isMe ? "#dbeafe" : "#ffffff"};
+    color:#222;
+    box-shadow:0 1px 3px rgba(0,0,0,0.08);
+    overflow-wrap:anywhere;
+  `;
+
+  const name = document.createElement("b");
+  name.textContent = msg.username || "Bestie";
+  name.style.cssText = "font-size:12px;color:#8b5cf6;";
+
+  const messageText = document.createElement("p");
+  messageText.textContent = msg.text;
+  messageText.style.cssText = "margin:5px 0 0;font-size:15px;";
+
+  messageItem.append(name, messageText);
+
+  // Show readers under my messages
+  if (isMe) {
+    const readers = (msg.seenBy || [])
+      .filter(person => person.uid !== msg.uid)
+      .map(person => person.username);
+
+    const seenText = document.createElement("small");
+    seenText.textContent = readers.length
+      ? "Seen by " + readers.join(", ")
+      : "Sent";
+
+    seenText.style.cssText =
+      "display:block;margin-top:6px;font-size:11px;color:#64748b;";
+
+    messageItem.appendChild(seenText);
+  }
+
+  messagesBox.appendChild(messageItem);
+});
+
+messagesBox.scrollTop = messagesBox.scrollHeight;
+
+
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+      });
+    });
+
+    groupList.appendChild(groupItem);
+  });
+});
+
+document.getElementById("closeGroupRoomBtn").addEventListener("click", () => {
+  document.getElementById("groupRoom").style.display = "none";
+});
+
+document.getElementById("addMemberBtn").addEventListener("click", async () => {
+  const username = prompt("Enter friend's Username ♡");
+
+  if (!username || !username.trim()) return;
+
+  if (!currentGroupId) {
+    alert("Please open a group first!");
+    return;
+  }
+
+  try {
+    const usersQuery = query(
+      collection(db, "users"),
+      where("username", "==", username.trim())
+    );
+
+    const result = await getDocs(usersQuery);
+
+    if (result.empty) {
+      alert("User not found!");
+      return;
+    }
+
+    const friendDoc = result.docs[0];
+
+    await updateDoc(doc(db, "groups", currentGroupId), {
+      members: arrayUnion(friendDoc.id)
+    });
+
+    alert("Member added successfully! ♡");
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+document.getElementById("sendGroupMessageBtn").addEventListener("click", async () => {
+  const user = auth.currentUser;
+  const input = document.getElementById("groupMessageInput");
+  const message = input.value.trim();
+
+  if (!user || !currentGroupId || !message) return;
+
+  try {
+    await addDoc(
+      collection(db, "groups", currentGroupId, "messages"),
+      {
+        uid: user.uid,
+        username: user.displayName || user.email,
+        text: message,
+        seenBy: [{
+          uid: user.uid,
+          username: user.displayName || user.email
+        }],
+        createdAt: serverTimestamp()
+      }
+    );
+
+    input.value = "";
+  } catch (error) {
+    alert(error.message);
+  }
+});
+</script> 
+
+
+<!-- BESTIEGRAM CHAT -->
+<div id="chatPage" style="display:none;position:fixed;inset:0;z-index:9999;overflow-y:auto;box-sizing:border-box;padding:20px;background:#f8f5ff;">
+
+  <h2 style="color:#8b5cf6;">Bestiegram Chat ♡</h2>
+
+  <button id="privateChatBtn">💬 Private Chat</button>
+  <button id="groupChatBtn">👥 Group Chat</button>
+  <div id="privateChatSection" style="display:none;margin-top:20px;">
+  <h3>Private Messages</h3>
+  <div id="privateChatList"></div>
+</div>
+
+  <div id="privateRoom" style="display:none;position:fixed;inset:0;background:#f8f5ff;z-index:10000;padding:15px;box-sizing:border-box;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;height:45px;">
+    <button id="closePrivateRoomBtn" type="button">← Back</button>
+    <h3 id="privateRoomName">Private Chat ♡</h3>
+  </div>
+
+  <div id="privateMessages"
+    style="position:absolute;top:75px;bottom:85px;left:15px;right:15px;overflow-y:auto;background:white;padding:12px;border-radius:15px;box-sizing:border-box;">
+  </div>
+
+  <div style="position:absolute;bottom:15px;left:15px;right:15px;display:flex;gap:8px;">
+    <textarea id="privateMessageInput"
+      placeholder="Write a message..."
+      style="flex:1;min-width:0;height:45px;padding:10px;border-radius:22px;border:1px solid #ddd;resize:none;box-sizing:border-box;">
+    </textarea>
+
+    <button id="sendPrivateMessageBtn" type="button"
+      style="width:58px;border:0;border-radius:20px;background:#8b5cf6;color:white;">
+      Send
+    </button>
+  </div>
+
+</div>
+
+  <div id="groupChatSection" style="display:none;margin-top:20px;">
+    <h3>Group Messages</h3>
+    <button id="createGroupBtn">＋ Create Group</button>
+    <div id="groupChatList"></div>
+  </div>
+
+<!-- PRIVATE CHAT ROOM -->
+<div id="privateRoom" style="display:none;position:fixed;inset:0;background:#f8f5ff;z-index:10000;padding:15px;box-sizing:border-box;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;height:45px;">
+    <button type="button" id="closePrivateRoomBtn">← Back</button>
+    <h3 id="privateRoomName">Private Chat ♡</h3>
+  </div>
+
+  <div id="privateMessages" style="position:absolute;top:75px;bottom:85px;left:15px;right:15px;overflow-y:auto;background:white;padding:12px;border-radius:15px;box-sizing:border-box;"></div>
+
+  <div style="position:absolute;bottom:15px;left:15px;right:15px;display:flex;gap:8px;">
+    <textarea id="privateMessageInput" placeholder="Write a message..." style="flex:1;min-width:0;height:45px;padding:10px;border-radius:22px;border:1px solid #ddd;resize:none;box-sizing:border-box;"></textarea>
+
+    <button type="button" id="sendPrivateMessageBtn" style="width:58px;border:0;border-radius:20px;background:#8b5cf6;color:white;">Send</button>
+  </div>
+
+</div>
+
+<!-- GROUP CHAT ROOM -->
+
+<div id="groupRoom" style="display:none;position:fixed;inset:0;background:#f8f5ff;z-index:10000;padding:15px;box-sizing:border-box;">
+
+  <!-- HEADER -->
+  <div style="display:flex;align-items:center;justify-content:space-between;height:45px;">
+    <button type="button" id="closeGroupRoomBtn"
+      style="padding:8px 14px;border:0;border-radius:15px;background:#e9d5ff;color:#6b21a8;">
+      ← Back
+    </button>
+
+    <h3 id="groupRoomName" style="margin:0;">Group Chat ♡</h3>
+
+    <button type="button" id="addMemberBtn"
+      style="padding:8px;border:0;border-radius:12px;background:#e9d5ff;color:#6b21a8;">
+      ＋
+    </button>
+  </div>
+
+  <!-- MESSAGES -->
+  <div id="groupMessages"
+    style="position:absolute;top:75px;bottom:85px;left:15px;right:15px;overflow-y:auto;background:white;padding:12px;border-radius:15px;box-sizing:border-box;">
+  </div>
+
+  <!-- MESSAGE INPUT -->
+  <div style="position:absolute;bottom:15px;left:15px;right:15px;display:flex;align-items:center;gap:8px;">
+
+    <textarea id="groupMessageInput"
+      placeholder="Write a message..."
+      dir="ltr"
+      style="flex:1;min-width:0;height:45px;padding:10px;border-radius:22px;border:1px solid #ddd;resize:none;box-sizing:border-box;font-size:16px;color:#222;background:white;"></textarea>
+
+    <button type="button" id="sendGroupMessageBtn"
+      style="width:58px;min-width:58px;height:38px;border:0;border-radius:20px;background:#8b5cf6;color:white;font-size:12px;">
+      Send
+    </button>
+
+  </div>
+
+</div>
+
+
+</div>
+
+</body>
+</html>
